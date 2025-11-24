@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: #eee;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+
+
+  #parallax-container {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  #cielo img,
+  #nubes img,
+  #pasto img,
+  #simba img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Capa 1 - Fondo */
+  #cielo {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* Capa 2 - Nubes */
+  #nubes {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Capa 3 - Pasto */
+  #pasto {
+    position: absolute;
+    z-index: 4;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Capa 4 - Simba */
+  #simba {
+    position: absolute;
+    z-index: 5;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+
+  .contenido {
+    padding: 80px 20px;
+    background-color: #0b4d67;
+    text-align: center;
+    color: white;
+    min-height: 500px;
+  }
+
+  h2 {
+    font-size: 2em;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 1.2em;
+    max-width: 700px;
+    margin: auto;
+  }
+
+  @media (max-width: 768px) {
+    #parallax-container {
+      height: 70vh;
+    }
+  }
+
+  @media (max-width: 768px) {
+    h2 {
+      font-size: 1.6em;
+    }
+
+    p {
+      font-size: 1em;
+    }
+  }
+</style>
+
+<body>
+  <div id="parallax-container">
+    <div id="cielo">
+      <img src="img/cielo.png" alt="">
+    </div>
+    <div id="nubes">
+      <img src="img/nubes.png" alt="">
+    </div>
+    <div id="pasto">
+      <img src="img/pasto.png" alt="">
+    </div>
+    <div id="simba">
+      <img src="img/simba.png" alt="">
+    </div>
+  </div>
+
+  <section class="contenido">
+    <h2>Simba House</h2>
+    <p>Esta ilustración esta basada en mi perro</p>
+    <div style="height:500px;"></div>
+    <p>Fabiola Ortiz</p>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const cielo = document.getElementById('cielo');
+      const nubes = document.getElementById('nubes');
+      const pasto = document.getElementById('pasto');
+      const simba = document.getElementById('simba');
+      const container = document.getElementById('parallax-container');
+
+      const speedCielo = 0.8;
+      const speedNubes = 0.6;
+      const speedPasto = 0.4;
+      const speedSimba = 0.2;
+
+      function updateParallax() {
+        const scrollOffset= container.getBoundingClientRect().top;
+
+        cielo.style.transform = 'translate3d(0, ${scrollOffset * speedCielo}px,0)';
+        nubes.style.transform = 'translate3d(0, ${scrollOffset * speedNubes}px,0)';
+        pasto.style.transform = 'translate3d(0, ${ scrollOffset * speedPasto}px,0)';
+        simba.style.transform = 'translate3d(0, ${ scrollOffset * speedSimba}px,0)';
+      }
+
+      window.addEventListener('scroll', updateParallax); 
+      updateParallax();
+    });
+  </script>
+</body>
+
+
+</html>
